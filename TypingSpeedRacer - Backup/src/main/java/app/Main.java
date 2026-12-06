@@ -23,7 +23,7 @@ HttpServer server = HttpServer.create(new InetSocketAddress(port), 0);
     server.createContext("/api/round", Main::round);
     server.createContext("/", Main::staticFiles);
     server.setExecutor(null); server.start();
-    System.out.println("Typing Speed Racer is running at http://localhost:8080");
+    System.out.println("Typing Speed Racer is running at http://localhost:10000");
   }
   static void send(HttpExchange x, int code, String type, String body) throws IOException {
     byte[] b=body.getBytes(StandardCharsets.UTF_8); x.getResponseHeaders().set("Content-Type",type+"; charset=utf-8");
