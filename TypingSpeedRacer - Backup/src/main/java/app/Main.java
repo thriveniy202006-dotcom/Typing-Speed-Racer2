@@ -16,14 +16,15 @@ public class Main {
   public static void main(String[] args) throws Exception {
     Files.createDirectories(DATA);
    int port = Integer.parseInt(System.getenv().getOrDefault("PORT", "10000"));
-HttpServer server = HttpServer.create(new InetSocketAddress(port), 0);
-    server.createContext("/api/data", Main::data);
-    server.createContext("/api/profile", Main::profile);
-    server.createContext("/api/result", Main::result);
-    server.createContext("/api/round", Main::round);
-    server.createContext("/", Main::staticFiles);
-    server.setExecutor(null); server.start();
-    System.out.println("Typing Speed Racer is running at http://localhost:10000");
+HttpServer server = HttpServer.create(new InetSocketAddress("0.0.0.0", port), 0);
+server.createContext("/api/health", Main::handleHealth);
+server.createContext("/api/profile", Main::handleProfile);
+server.createContext("/api/history", Main::handleHistory);
+server.createContext("/api/results", Main::handleResults);
+server.createContext("/", Main::handleStatic);
+server.setExecutor(null);
+server.start();
+System.out.println("Typing Speed Racer is running at http://localhost:" + port);
   }
   static void send(HttpExchange x, int code, String type, String body) throws IOException {
     byte[] b=body.getBytes(StandardCharsets.UTF_8); x.getResponseHeaders().set("Content-Type",type+"; charset=utf-8");
