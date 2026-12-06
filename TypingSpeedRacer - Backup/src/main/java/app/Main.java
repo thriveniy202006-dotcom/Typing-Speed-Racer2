@@ -15,7 +15,8 @@ public class Main {
   static final Path ROUNDS = DATA.resolve("rounds.properties");
   public static void main(String[] args) throws Exception {
     Files.createDirectories(DATA);
-    HttpServer server = HttpServer.create(new InetSocketAddress(8080), 0);
+   int port = Integer.parseInt(System.getenv().getOrDefault("PORT", "8080"));
+HttpServer server = HttpServer.create(new InetSocketAddress(port), 0);
     server.createContext("/api/data", Main::data);
     server.createContext("/api/profile", Main::profile);
     server.createContext("/api/result", Main::result);
