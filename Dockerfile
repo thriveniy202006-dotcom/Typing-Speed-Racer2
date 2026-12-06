@@ -1,9 +1,5 @@
-FROM eclipse-temurin:17-jre
-
+FROM eclipse-temurin:21-jdk-alpine
+COPY src /app/src
 WORKDIR /app
-
-COPY target/typing-speed-racer-1.0.0.jar app.jar
-
-EXPOSE 8080
-
-CMD ["java", "--add-modules", "jdk.httpserver", "-jar", "app.jar"]
+RUN find src -name "*.java" > sources.txt && javac @sources.txt
+CMD ["java", "-cp", "src", "app.Main"]
